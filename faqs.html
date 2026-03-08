@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs & Process | Crispy Oven-Baked Cakes</title>
+    <link rel="icon" type="image/x-icon" href="2logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #00c36b; 
+            --brand-blue: #000096;
+            --brand-bg: #f9f8f4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--brand-bg);
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        /* FAQ Styling */
+        .faq-card {
+            background: white;
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+
+        .faq-card:hover {
+            border-color: var(--brand-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.05);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .faq-card.active .faq-content {
+            max-height: 500px;
+            transition: max-height 0.4s cubic-bezier(1, 0, 1, 0);
+        }
+
+        .faq-card.active .faq-icon {
+            transform: rotate(180deg);
+            color: var(--brand-green);
+        }
+
+        /* Video Styling */
+        .video-container {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            width: 100%;
+            background: #000;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .video-container:hover {
+            transform: scale(1.02);
+        }
+
+        .video-overlay {
+            background: linear-gradient(to top, rgba(0,0,150,0.6) 0%, transparent 60%);
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* When video is unmuted/active */
+        .video-container.is-unmuted .video-overlay {
+            opacity: 0.2;
+        }
+
+        .mute-indicator {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(4px);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            opacity: 1;
+            transition: all 0.3s ease;
+            z-index: 30;
+        }
+
+        .video-container.is-unmuted .mute-indicator {
+            background: var(--brand-green);
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            width: 100%;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 20;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--brand-green);
+            width: 0%;
+        }
+
+        .sticky-header {
+            backdrop-filter: blur(10px);
+            background-color: rgba(249, 248, 244, 0.9);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="sticky top-0 z-50 sticky-header border-b border-gray-100">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex-shrink-0">
+                <a href="index.html">
+                    <img src="2logo.png" alt="Crispy" class="h-12 w-auto object-contain">
+                </a>
+            </div>
+            <div class="hidden lg:flex space-x-10 font-bold text-xs uppercase tracking-widest text-[#000096]">
+                <a href="index.html" class="hover:text-[#00c36b] transition-colors">Home</a>
+                <a href="index.html#shop" class="hover:text-[#00c36b] transition-colors">Shop</a>
+            </div>
+            <a href="index.html#shop" class="bg-[#000096] text-white px-6 py-3 rounded-full font-bold text-xs uppercase tracking-widest hover:bg-[#00c36b] transition-all">Order Now</a>
+        </nav>
+    </header>
+
+    <main class="py-16">
+        <section class="max-w-3xl mx-auto px-4 mb-24">
+            <div class="text-center mb-12">
+                <span class="text-[#00c36b] font-black uppercase tracking-[0.3em] text-[10px]">Everything You Need To Know</span>
+                <h1 class="text-4xl md:text-6xl font-black text-[#000096] mt-4">Cake <span class="text-[#00c36b]">Talk.</span></h1>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-card p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-[#000096]">Are these cookies or cakes?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="pt-4 text-gray-500 leading-relaxed">
+                            Don't let the shape fool you—these are <span class="text-[#00c36b] font-bold">100% gourmet cakes</span>. We've mastered a unique baking process that gives you a dense, moist cake heart with a signature crispy outer layer.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-card p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-[#000096]">How do I get that molten cake center?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="pt-4 text-gray-500 leading-relaxed">
+                            To experience the full "cake magic," we recommend heating your Crispy cake in the microwave for 10-15 seconds. This softens the crumb and makes the premium chocolate inside melt perfectly.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="faq-card p-6 cursor-pointer" onclick="toggleFaq(this)">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-lg text-[#000096]">How should I store my cakes?</h3>
+                        <i class="fa-solid fa-chevron-down faq-icon transition-transform"></i>
+                    </div>
+                    <div class="faq-content">
+                        <p class="pt-4 text-gray-500 leading-relaxed">
+                            Treat them like the fresh cakes they are! Keep them in an airtight container at room temperature. Avoid the fridge as it can dry out the sponge.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+            <div class="text-center mb-12">
+                <span class="text-[#00c36b] font-black uppercase tracking-[0.3em] text-[10px]">Behind The Scenes</span>
+                <h2 class="text-3xl md:text-5xl font-black text-[#000096] mt-4">See The <span class="text-[#00c36b]">Process.</span></h2>
+                <p class="text-gray-400 text-xs mt-2 uppercase tracking-widest font-bold">Tap a video for sound</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Video 1 -->
+                <div class="video-container group" onclick="toggleSound(this)">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline poster="#.png">
+                        <source src="baking.mp4" type="video/mp4">
+                    </video>
+                    <div class="mute-indicator">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </div>
+                    <div class="video-overlay absolute inset-0 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-black text-xl uppercase tracking-tighter">Baking</h4>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="video-container group" onclick="toggleSound(this)">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline poster="#.png">
+                        <source src="packing.mp4" type="video/mp4">
+                    </video>
+                    <div class="mute-indicator">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </div>
+                    <div class="video-overlay absolute inset-0 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-black text-xl uppercase tracking-tighter">Packing</h4>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+
+                <!-- Video 3 -->
+                <div class="video-container group" onclick="toggleSound(this)">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline poster="commute.png">
+                        <source src="delievry.mp4" type="video/mp4">
+                    </video>
+                    <div class="mute-indicator">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </div>
+                    <div class="video-overlay absolute inset-0 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-black text-xl uppercase tracking-tighter">Commute</h4>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+
+                <!-- Video 4 -->
+                <div class="video-container group" onclick="toggleSound(this)">
+                    <video class="w-full h-full object-cover" autoplay loop muted playsinline poster="delievery.png">
+                        <source src="video1.mp4" type="video/mp4">
+                    </video>
+                    <div class="mute-indicator">
+                        <i class="fa-solid fa-volume-xmark"></i>
+                    </div>
+                    <div class="video-overlay absolute inset-0 flex flex-col justify-end p-6 text-white">
+                        <h4 class="font-black text-xl uppercase tracking-tighter">Arrival</h4>
+                    </div>
+                    <div class="progress-bar"><div class="progress-fill"></div></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-12 text-center border-t border-gray-100">
+        <a href="mailto:hello@crispy.com" class="text-[#000096] font-black uppercase tracking-widest text-xs border-b-2 border-[#00c36b] pb-2">Ask a Head Baker</a>
+        <p class="text-[10px] uppercase tracking-[0.5em] font-bold text-gray-400 mt-10">Crispy &copy; 2024</p>
+    </footer>
+
+    <script>
+        function toggleFaq(card) {
+            document.querySelectorAll('.faq-card').forEach(c => {
+                if (c !== card) c.classList.remove('active');
+            });
+            card.classList.toggle('active');
+        }
+
+        // Initialize all videos to play on load
+        window.onload = () => {
+            document.querySelectorAll('video').forEach(video => {
+                video.play().catch(() => {
+                    // Handle browsers that block autoplay
+                    console.log("Autoplay blocked, waiting for interaction.");
+                });
+                
+                // Track progress
+                const container = video.closest('.video-container');
+                const fill = container.querySelector('.progress-fill');
+                video.ontimeupdate = () => {
+                    if (video.duration) {
+                        fill.style.width = ((video.currentTime / video.duration) * 100) + '%';
+                    }
+                };
+            });
+        };
+
+        function toggleSound(container) {
+            const video = container.querySelector('video');
+            const icon = container.querySelector('.mute-indicator i');
+            
+            if (video.muted) {
+                // Mute all others first
+                document.querySelectorAll('.video-container').forEach(c => {
+                    const v = c.querySelector('video');
+                    const i = c.querySelector('.mute-indicator i');
+                    v.muted = true;
+                    i.className = 'fa-solid fa-volume-xmark';
+                    c.classList.remove('is-unmuted');
+                });
+                
+                // Unmute this one
+                video.muted = false;
+                icon.className = 'fa-solid fa-volume-high';
+                container.classList.add('is-unmuted');
+            } else {
+                // Mute it back
+                video.muted = true;
+                icon.className = 'fa-solid fa-volume-xmark';
+                container.classList.remove('is-unmuted');
+            }
+        }
+    </script>
+</body>
+</html>

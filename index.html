@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crispy | Premium Oven-Baked Delights</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Social Icons -->
+    <link rel="icon" type="image/x-icon" href="2logo.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-green: #00c36b; 
+            --brand-blue: #000096;
+            --brand-dark-green: #1a3a32;
+            --brand-bg: #f9f8f4;
+            --text-main: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            background-color: var(--brand-bg);
+            scroll-behavior: smooth;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(180deg, #f9f8f4 0%, rgba(0, 0, 150, 0.03) 100%);
+        }
+
+        .image-placeholder {
+            background-color: #f1f0ea;
+            border: 2px dashed #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: #9ca3af;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-blue);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-green);
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 195, 107, 0.3);
+        }
+
+        .sticky-header {
+            backdrop-filter: blur(10px);
+            background-color: rgba(249, 248, 244, 0.9);
+        }
+
+        /* Desktop Process Connectors */
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 4rem;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .process-step::after { display: none; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Dancing Animation */
+        @keyframes dance {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-12px) rotate(2deg); }
+            50% { transform: translateY(0) rotate(-2deg); }
+            75% { transform: translateY(-6px) rotate(1deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .animate-dance {
+            animation: dance 4s ease-in-out infinite;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+        }
+        
+        .social-icon:hover {
+            background: var(--brand-green);
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="bg-[#000096] text-white text-center py-2 text-xs font-bold tracking-widest uppercase">
+        Nationwide Delivery Available | <span class="text-[#00c36b]">Baked Fresh</span> on Order
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 sticky-header border-b border-gray-100">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            <!-- BIGGER LOGO AREA -->
+            <div class="flex-shrink-0">
+                <a href="#" class="block transform transition hover:scale-105">
+                    <!-- Increased height from h-12 to h-20 -->
+                    <img src="2logo.png" alt="Crispy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="h-20 w-auto object-contain">
+                    <div class="hidden w-40 h-14 image-placeholder rounded border-dashed border-2 flex items-center justify-center bg-gray-50">
+                        <span class="text-[10px] font-bold text-gray-400">BIG LOGO HERE</span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Nav -->
+            <div class="hidden lg:flex space-x-10 font-bold text-xs uppercase tracking-widest text-[#000096]">
+                <a href="#shop" class="hover:text-[#00c36b] transition-colors">Shop All</a>
+                <a href="#process" class="hover:text-[#00c36b] transition-colors">Our Process</a>
+                <a href="#about" class="hover:text-[#00c36b] transition-colors">Our Story</a>
+                <a href="#footer" class="hover:text-[#00c36b] transition-colors">Contact</a>
+            </div>
+
+            <!-- Icons -->
+            <div class="flex items-center space-x-6">
+                <button class="p-2 text-[#000096] hover:text-[#00c36b] transition-colors">
+                    <i class="fa-solid fa-magnifying-glass text-xl"></i>
+                </button>
+                <button onclick="toggleCart()" class="p-2 text-[#000096] relative hover:text-[#00c36b] transition-colors">
+                    <i class="fa-solid fa-bag-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute top-0 right-0 bg-[#00c36b] text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center border-2 border-white font-bold">0</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[85vh] flex items-center overflow-hidden hero-gradient py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-fade-in">
+                    <div class="inline-block bg-[#00c36b]/10 text-[#00c36b] px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+                        Est. 2026
+                    </div>
+                    <h1 class="text-6xl lg:text-8xl font-black leading-none mb-6 text-[#000096]">
+                        Stay <span class="text-[#00c36b]">Crispy.</span>
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-10 max-w-md leading-relaxed">
+                       The perfect blend of a soft heart and a crunchy soul. Hand-crafted delights delivered to your door. C’est plus qu’un simple gâteau; it’s an experience, un moment de joie, a celebration of craftsmanship. From my kitchen to your hands, chaque bouchée tells the story of passion, précision, and the uncompromising amour for what we do.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#shop" class="btn-primary px-10 py-5 rounded-full font-bold shadow-xl text-lg">Order Now</a>
+                        <a href="#process" class="bg-white text-[#000096] px-10 py-5 rounded-full font-bold shadow-sm border border-gray-100 hover:bg-gray-50 transition-all">How it Works</a>
+                    </div>
+                </div>
+
+                <!-- HERO IMAGE SLOT (Smaller & Dancing) -->
+                <div class="relative flex justify-center lg:justify-end">
+                    <div class="animate-dance aspect-square w-full max-w-[420px] image-placeholder rounded-[4rem] shadow-2xl relative overflow-hidden group border-0 bg-white">
+                        <img src="pot.png" alt="Hero Cookie" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                        <div class="hidden flex-col items-center justify-center w-full h-full bg-[#f1f0ea]">
+                            <i class="fa-regular fa-image text-5xl opacity-10 group-hover:scale-110 transition-transform"></i>
+                            <p class="font-bold uppercase tracking-[0.2em] text-[10px] mt-4 text-gray-400">Main Image (2.png)</p>
+                        </div>
+                    </div>
+                    <!-- Decorative Green Blob -->
+                    <div class="absolute -z-10 -bottom-10 -right-10 w-64 h-64 bg-[#00c36b]/10 rounded-full blur-3xl"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="process" class="py-32 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <span class="text-[#00c36b] font-bold uppercase tracking-widest text-sm">Our Journey</span>
+                <h2 class="text-4xl font-black uppercase tracking-tight mt-2 mb-20 text-[#000096]">From Oven to Door</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 lg:gap-8 relative">
+                    <!-- Step 1 -->
+                    <div class="process-step relative flex flex-col items-center">
+                        <div class="w-36 h-36 image-placeholder rounded-full mb-8 relative z-10 bg-[#f9f8f4] border-solid border-4 border-gray-50 shadow-lg overflow-hidden">
+                            <img src="bakes.png" alt="Step 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center w-full h-full">
+                                <i class="fa-solid fa-receipt text-2xl text-gray-300"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-xl mb-3 text-[#000096]">Order Confirmation</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed px-4">Place the order, send payment, and get confirmation.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="process-step relative flex flex-col items-center">
+                        <div class="w-36 h-36 image-placeholder rounded-full mb-8 relative z-10 bg-[#f9f8f4] border-solid border-4 border-gray-50 shadow-lg overflow-hidden">
+                            <img src="crispyorder.png" alt="Step 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center w-full h-full">
+                                <i class="fa-solid fa-fire-burner text-2xl text-gray-300"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-xl mb-3 text-[#000096]">Baked & Packed</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed px-4">Fresh out of the oven and carefully packed.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="process-step relative flex flex-col items-center">
+                        <div class="w-36 h-36 image-placeholder rounded-full mb-8 relative z-10 bg-[#f9f8f4] border-solid border-4 border-gray-50 shadow-lg overflow-hidden">
+                            <img src="commute.png" alt="Step 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center w-full h-full">
+                                <i class="fa-solid fa-truck-fast text-2xl text-gray-300"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-xl mb-3 text-[#000096]">En Route</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed px-4">Order dispatched, delivery in 3-7 days.</p>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="relative flex flex-col items-center">
+                        <div class="w-36 h-36 image-placeholder rounded-full mb-8 relative z-10 bg-[#00c36b]/5 border-solid border-4 border-[#00c36b] shadow-lg overflow-hidden">
+                            <img src="delievery.png" alt="Step 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" class="w-full h-full object-cover">
+                            <div class="hidden flex-col items-center justify-center w-full h-full">
+                                <i class="fa-solid fa-house-chimney-check text-2xl text-[#00c36b]"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-xl mb-3 text-[#00c36b]">Delivery</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed px-4 text-[#1a3a32]">Get ready to receive your cookies.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Grid -->
+        <section id="shop" class="py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-16">
+                <div class="text-center md:text-left">
+                    <h2 class="text-4xl font-black uppercase tracking-tight text-[#000096]">Cookie Shop</h2>
+                    <p class="text-gray-500 mt-2">Baked in small batches for big flavor</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+                <!-- Product 1 -->
+                <div class="group bg-white p-4 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-square image-placeholder rounded-[2.5rem] mb-6 border-0 bg-[#f9f8f4] overflow-hidden">
+                         <img src="cake1.png" alt="OG Chocolate Chip" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="w-full h-full object-cover">
+                         <span class="hidden text-[10px] font-bold uppercase text-gray-300 italic">OG Cookie</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <h3 class="font-bold text-lg text-[#000096] mb-1">OG Chocolate Chip</h3>
+                        <p class="text-[#00c36b] font-black mb-4">Rs. 450</p>
+                        <button onclick="addToCart('OG Chocolate Chip')" class="w-full bg-[#000096] text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-[#00c36b] transition-all">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="group bg-white p-4 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-square image-placeholder rounded-[2.5rem] mb-6 border-0 bg-[#f9f8f4] overflow-hidden">
+                        <img src="bombolini.png" alt="Nutella Bomb" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="w-full h-full object-cover">
+                        <span class="hidden text-[10px] font-bold uppercase text-gray-300 italic">Nutella Bomb</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <h3 class="font-bold text-lg text-[#000096] mb-1">Nutella Bomb</h3>
+                        <p class="text-[#00c36b] font-black mb-4">Rs. 600</p>
+                        <button onclick="addToCart('Nutella Bomb')" class="w-full bg-[#000096] text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-[#00c36b] transition-all">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="group bg-white p-4 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-square image-placeholder rounded-[2.5rem] mb-6 border-0 bg-[#f9f8f4] overflow-hidden">
+                        <img src="double.png" alt="Double Choc" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="w-full h-full object-cover">
+                        <span class="hidden text-[10px] font-bold uppercase text-gray-300 italic">Double Choc</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <h3 class="font-bold text-lg text-[#000096] mb-1">Double Choc</h3>
+                        <p class="text-[#00c36b] font-black mb-4">Rs. 520</p>
+                        <button onclick="addToCart('Double Choc')" class="w-full bg-[#000096] text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-[#00c36b] transition-all">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="group bg-white p-4 rounded-[3rem] shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="aspect-square image-placeholder rounded-[2.5rem] mb-6 border-0 bg-[#f9f8f4] overflow-hidden">
+                        <img src="lotus.png" alt="Lotus Biscoff" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="w-full h-full object-cover">
+                        <span class="hidden text-[10px] font-bold uppercase text-gray-300 italic">Lotus Biscoff</span>
+                    </div>
+                    <div class="px-2 pb-2">
+                        <h3 class="font-bold text-lg text-[#000096] mb-1">Lotus Biscoff</h3>
+                        <p class="text-[#00c36b] font-black mb-4">Rs. 650</p>
+                        <button onclick="addToCart('Lotus Biscoff')" class="w-full bg-[#000096] text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest hover:bg-[#00c36b] transition-all">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Deep Green Footer -->
+    <footer id="footer" class="bg-[#1a3a32] text-white pt-24 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <!-- Footer Logo -->
+                    <img src="2logo.png" alt="Crispy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'" class="h-12 w-auto object-contain mb-6 grayscale brightness-200 contrast-200">
+                    <span class="hidden text-[#00c36b] font-black text-4xl italic tracking-tighter mb-6">crispy</span>
+                    
+                    <p class="text-gray-400 text-sm leading-loose max-w-xs">Premium bakery experience. Freshly baked and delivered nationwide in eco-friendly packaging.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-[#00c36b]">Navigation</h4>
+                    <ul class="space-y-4 text-sm font-bold text-gray-300 uppercase tracking-wider">
+                        <li><a href="#" class="hover:text-[#00c36b] transition-colors">Home</a></li>
+                        <li><a href="#shop" class="hover:text-[#00c36b] transition-colors">Shop All</a></li>
+                        <li><a href="#process" class="hover:text-[#00c36b] transition-colors">Process</a></li>
+                        <li><a href="#" class="hover:text-[#00c36b] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-[#00c36b]">Help</h4>
+                    <ul class="space-y-4 text-sm font-bold text-gray-300 uppercase tracking-wider">
+                        <li><a href="#" class="hover:text-[#00c36b] transition-colors">Shipping</a></li>
+                        <li><a href="#" class="hover:text-[#00c36b] transition-colors">Returns</a></li>
+                        <li><a href="faqs.html" class="hover:text-[#00c36b] transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-black uppercase tracking-widest text-xs mb-8 text-[#00c36b]">Socials</h4>
+                    <div class="flex justify-center md:justify-start space-x-4 mb-8">
+                        <a href="https://instagram.com" target="_blank" class="social-icon hover:scale-110">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" class="social-icon hover:scale-110">
+                            <i class="fa-brands fa-facebook-f text-lg"></i>
+                        </a>
+                        <a href="https://twitter.com" target="_blank" class="social-icon hover:scale-110">
+                            <i class="fa-brands fa-x-twitter text-lg"></i>
+                        </a>
+                    </div>
+                    <div class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.3em]">Peshawar, PK</div>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/5 pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-[0.3em] font-bold text-gray-500">
+                <p>&copy; 2026 Crispy. Live Fresh, Stay Green.</p>
+                <p class="mt-4 md:mt-0 flex items-center">
+                    <span class="mr-2"></span> <i class="fa-solid fa-heart text-[#00c36b]"></i>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-[#000096] text-white px-8 py-5 rounded-3xl shadow-2xl transform translate-y-32 transition-transform duration-300 z-[100] border-l-4 border-[#00c36b]">
+        <div class="flex items-center space-x-3">
+            <i class="fa-solid fa-circle-check text-[#00c36b] text-xl"></i>
+            <span id="toast-msg" class="font-bold text-sm uppercase tracking-widest">Added!</span>
+        </div>
+    </div>
+
+    <script>
+        let cartCount = 0;
+        const cartCountEl = document.getElementById('cart-count');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+
+        function addToCart(product) {
+            cartCount++;
+            cartCountEl.innerText = cartCount;
+            toastMsg.innerText = `${product} Added`;
+            toast.classList.remove('translate-y-32');
+            setTimeout(() => toast.classList.add('translate-y-32'), 2500);
+        }
+
+        function toggleCart() {
+            if(cartCount > 0) {
+                window.location.href = "#shop";
+            } else {
+                toastMsg.innerText = "Box is Empty";
+                toast.classList.remove('translate-y-32');
+                setTimeout(() => toast.classList.add('translate-y-32'), 1500);
+            }
+        }
+    </script>
+</body>
+</html>
